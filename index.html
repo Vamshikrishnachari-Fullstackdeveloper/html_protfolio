@@ -1,950 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Vamshi Krishna Chari — Frontend Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
-<style>
-  :root {
-    --bg: #080c10;
-    --bg2: #0d1318;
-    --surface: #111820;
-    --border: #1e2a36;
-    --teal: #00d4c8;
-    --teal2: #00a89e;
-    --amber: #f5a623;
-    --white: #f0f4f8;
-    --muted: #6b7f8f;
-    --font-display: 'Syne', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* ── Noise texture overlay ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.4;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 48px;
-    background: rgba(8,12,16,0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 18px;
-    color: var(--teal);
-    letter-spacing: -0.5px;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--teal); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 120px 48px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-glow {
-    position: absolute;
-    width: 700px; height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,212,200,0.08) 0%, transparent 70%);
-    top: -100px; right: -200px;
-    pointer-events: none;
-  }
-
-  .hero-glow2 {
-    position: absolute;
-    width: 400px; height: 400px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%);
-    bottom: 50px; left: -100px;
-    pointer-events: none;
-  }
-
-  .hero-content { max-width: 780px; position: relative; z-index: 1; }
-
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(0,212,200,0.08);
-    border: 1px solid rgba(0,212,200,0.2);
-    color: var(--teal);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 6px 14px;
-    border-radius: 100px;
-    margin-bottom: 28px;
-    animation: fadeUp 0.6s ease both;
-  }
-
-  .hero-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--teal);
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.8); }
-  }
-
-  .hero h1 {
-    font-family: var(--font-display);
-    font-size: clamp(48px, 7vw, 88px);
-    font-weight: 800;
-    line-height: 1.0;
-    letter-spacing: -2px;
-    margin-bottom: 12px;
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-
-  .hero h1 .line2 {
-    display: block;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(240,244,248,0.25);
-  }
-
-  .hero h1 .accent { color: var(--teal); }
-
-  .hero-sub {
-    font-size: 18px;
-    color: var(--muted);
-    font-weight: 300;
-    margin: 24px 0 40px;
-    max-width: 520px;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-
-  .hero-sub strong { color: var(--white); font-weight: 500; }
-
-  .hero-actions {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 28px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
-  }
-
-  .btn-primary {
-    background: var(--teal);
-    color: #080c10;
-  }
-  .btn-primary:hover { background: var(--teal2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,212,200,0.25); }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--white);
-    border: 1px solid var(--border);
-  }
-  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
-
-  .hero-stats {
-    display: flex;
-    gap: 48px;
-    margin-top: 64px;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-    animation: fadeUp 0.6s 0.4s ease both;
-  }
-
-  .stat-num {
-    font-family: var(--font-display);
-    font-size: 36px;
-    font-weight: 800;
-    color: var(--teal);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    margin-top: 4px;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── SECTIONS ── */
-  section { padding: 96px 48px; position: relative; z-index: 1; }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 4vw, 44px);
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin-bottom: 48px;
-    line-height: 1.1;
-  }
-
-  .section-title span { color: transparent; -webkit-text-stroke: 1px rgba(240,244,248,0.2); }
-
-  /* ── SKILLS ── */
-  #skills { background: var(--bg2); }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-
-  .skill-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .skill-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--teal), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .skill-card:hover { border-color: rgba(0,212,200,0.3); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
-  .skill-card:hover::before { opacity: 1; }
-
-  .skill-icon {
-    font-size: 28px;
-    margin-bottom: 16px;
-  }
-
-  .skill-card h3 {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: var(--white);
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .tag {
-    background: rgba(0,212,200,0.07);
-    border: 1px solid rgba(0,212,200,0.15);
-    color: var(--muted);
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 100px;
-    font-weight: 500;
-  }
-
-  .tag.learning {
-    background: rgba(245,166,35,0.08);
-    border-color: rgba(245,166,35,0.2);
-    color: var(--amber);
-  }
-
-  /* ── EXPERIENCE ── */
-  #experience { background: var(--bg); }
-
-  .timeline { position: relative; }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 8px; bottom: 0;
-    width: 1px;
-    background: linear-gradient(180deg, var(--teal), transparent);
-  }
-
-  .timeline-item {
-    padding-left: 36px;
-    padding-bottom: 52px;
-    position: relative;
-  }
-
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -5px; top: 8px;
-    width: 11px; height: 11px;
-    border-radius: 50%;
-    background: var(--teal);
-    box-shadow: 0 0 12px rgba(0,212,200,0.5);
-  }
-
-  .timeline-item:last-child { padding-bottom: 0; }
-
-  .timeline-period {
-    font-size: 11px;
-    color: var(--teal);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .timeline-role {
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 2px;
-  }
-
-  .timeline-company {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 16px;
-  }
-
-  .timeline-bullets { list-style: none; }
-
-  .timeline-bullets li {
-    font-size: 14px;
-    color: var(--muted);
-    padding: 4px 0 4px 18px;
-    position: relative;
-    line-height: 1.6;
-  }
-
-  .timeline-bullets li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--teal);
-    font-size: 12px;
-  }
-
-  /* ── ACHIEVEMENTS ── */
-  #achievements { background: var(--bg2); }
-
-  .achieve-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-  }
-
-  .achieve-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 32px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: all 0.3s;
-  }
-
-  .achieve-card:hover { border-color: rgba(0,212,200,0.25); transform: translateY(-4px); }
-
-  .achieve-number {
-    font-family: var(--font-display);
-    font-size: 42px;
-    font-weight: 800;
-    color: var(--teal);
-    line-height: 1;
-  }
-
-  .achieve-desc {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* ── PROJECTS ── */
-  #projects { background: var(--bg); }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
-  }
-
-  .project-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    transition: all 0.3s;
-  }
-
-  .project-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.4); border-color: rgba(0,212,200,0.25); }
-
-  .project-top {
-    padding: 32px 28px 24px;
-    background: linear-gradient(135deg, rgba(0,212,200,0.05), transparent);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .project-emoji { font-size: 36px; margin-bottom: 16px; display: block; }
-
-  .project-card h3 {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .project-card p {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  .project-bottom {
-    padding: 20px 28px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  /* ── EDUCATION ── */
-  #education { background: var(--bg2); }
-
-  .edu-list { display: flex; flex-direction: column; gap: 20px; }
-
-  .edu-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    transition: all 0.3s;
-  }
-
-  .edu-card:hover { border-color: rgba(0,212,200,0.25); }
-
-  .edu-degree {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .edu-school { font-size: 13px; color: var(--muted); }
-
-  .edu-right { text-align: right; flex-shrink: 0; }
-
-  .edu-year { font-size: 13px; color: var(--teal); font-weight: 600; }
-  .edu-score { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-  /* ── CONTACT ── */
-  #contact {
-    background: var(--bg);
-    text-align: center;
-  }
-
-  .contact-box {
-    max-width: 560px;
-    margin: 0 auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 56px 48px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .contact-box::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 50%; transform: translateX(-50%);
-    width: 200px; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--teal), transparent);
-  }
-
-  .contact-box h2 {
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 800;
-    margin-bottom: 12px;
-    letter-spacing: -1px;
-  }
-
-  .contact-box p {
-    color: var(--muted);
-    margin-bottom: 32px;
-    font-size: 15px;
-  }
-
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-
-  .contact-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-
-  .contact-row span:first-child { color: var(--teal); }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    padding: 24px 48px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* ── SCROLLBAR ── */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--teal2); border-radius: 2px; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    .hero { padding: 100px 24px 60px; }
-    section { padding: 64px 24px; }
-    .hero-stats { gap: 28px; flex-wrap: wrap; }
-    .edu-card { flex-direction: column; align-items: flex-start; }
-    .edu-right { text-align: left; }
-    .contact-box { padding: 36px 24px; }
-    footer { padding: 24px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vamshi Krishna Chari — Frontend Developer specializing in Magento 2, Hyvä, Shopify Plus and React.js.">
+  <meta name="theme-color" content="#090b10">
+  <title>Vamshi Krishna Chari | Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="header" id="top">
+    <a class="brand" href="#top" aria-label="Vamshi Krishna Chari home"><span class="brand-mark">VK</span><span>VAMSHI<span class="brand-dot">.</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Selected work</a><a href="#experience">Experience</a>
+      <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+    </nav>
+  </header>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">VKC.</div>
-  <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+  <main>
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span> FRONTEND DEVELOPER <span class="eyebrow-line"></span> HYDERABAD, INDIA</div>
+        <h1>Thoughtful interfaces.<br><span class="gradient-text">Engineered to perform.</span></h1>
+        <p class="hero-intro">I'm <strong>Vamshi Krishna Chari</strong> — a frontend developer building responsive, high-performance eCommerce experiences with Magento 2, Hyvä, Shopify Plus and React.js.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore my work <span>↘</span></a>
+          <a class="button button-ghost" href="Vamshi_Krishna_Chari_Frontend_Developer_Resume.pdf" download>Download resume <span>↓</span></a>
+        </div>
+        <div class="hero-meta"><span>7+ YEARS EXPERIENCE</span><span class="meta-divider"></span><span>ECOMMERCE FRONTEND</span><span class="meta-divider"></span><span>OPEN TO OPPORTUNITIES</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Abstract frontend engineering illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-glow"></div>
+        <div class="code-window">
+          <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>frontend.tsx</span><span class="window-status">● LIVE</span></div>
+          <div class="code-content">
+            <div><span class="line-no">01</span><span class="code-purple">const</span> <span class="code-blue">experience</span> = {'{'}</div>
+            <div><span class="line-no">02</span>&nbsp;&nbsp;craft: <span class="code-green">'pixel-perfect UI'</span>,</div>
+            <div><span class="line-no">03</span>&nbsp;&nbsp;focus: <span class="code-green">'performance'</span>,</div>
+            <div><span class="line-no">04</span>&nbsp;&nbsp;stack: [<span class="code-green">'Hyvä'</span>, <span class="code-green">'React'</span>],</div>
+            <div><span class="line-no">05</span>&nbsp;&nbsp;mindset: <span class="code-green">'always improving'</span></div>
+            <div><span class="line-no">06</span>{'}'};</div>
+            <div class="code-cursor-line"><span class="line-no">07</span><span class="code-purple">build</span>(experience);<span class="cursor"></span></div>
+          </div>
+          <div class="window-footer"><span>HTML · CSS · JAVASCRIPT</span><span>● READY TO BUILD</span></div>
+        </div>
+        <div class="float-chip chip-hyva"><b>H</b> Hyvä</div>
+        <div class="float-chip chip-react"><b>⚛</b> React.js</div>
+        <div class="float-chip chip-shopify"><b>S</b> Shopify Plus</div>
+        <div class="art-caption">DESIGN × ENGINEERING × EXPERIENCE</div>
+      </div>
+      <a class="scroll-cue" href="#about"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>
+    </section>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Available for opportunities</div>
-    <h1>
-      Vamshi<br>
-      <span class="line2">Krishna</span>
-      <span class="accent"> Chari</span>
-    </h1>
-    <p class="hero-sub">
-      <strong>Senior Frontend Developer</strong> with 5+ years crafting
-      high-performance eCommerce storefronts — specializing in
-      <strong>Magento 2 Hyvä</strong>, <strong>Shopify</strong>, and
-      <strong>Tailwind CSS</strong>. Based in Hyderabad, India.
-    </p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn btn-primary">↗ Get in Touch</a>
-      <a href="#experience" class="btn btn-ghost">View Experience</a>
-    </div>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-num">5+</div>
-        <div class="stat-label">Years Experience</div>
-      </div>
-      <div>
-        <div class="stat-num">90+</div>
-        <div class="stat-label">Lighthouse Score</div>
-      </div>
-      <div>
-        <div class="stat-num">40%</div>
-        <div class="stat-label">Load Time Reduction</div>
-      </div>
-      <div>
-        <div class="stat-num">6+</div>
-        <div class="stat-label">Companies</div>
-      </div>
-    </div>
-  </div>
-</section>
+    <section class="proof-strip">
+      <div class="proof-item"><strong>05</strong><span>Live Magento<br>storefronts delivered</span></div>
+      <div class="proof-item"><strong>90<span>+</span></strong><span>Lighthouse score<br>achieved</span></div>
+      <div class="proof-item"><strong>~30<span>%</span></strong><span>Page-load time<br>reduction</span></div>
+      <div class="proof-note">Real outcomes from my professional experience.</div>
+    </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-label">What I work with</div>
-  <h2 class="section-title">Technical <span>Skills</span></h2>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-icon">🎨</div>
-      <h3>Frontend Technologies</h3>
-      <div class="skill-tags">
-        <span class="tag">HTML5</span><span class="tag">CSS3</span>
-        <span class="tag">JavaScript ES6+</span><span class="tag">jQuery</span>
-        <span class="tag">Tailwind CSS</span><span class="tag">Bootstrap</span>
-        <span class="tag">Responsive Design</span>
+    <section class="section section-about section-shell" id="about">
+      <div class="section-label reveal"><span>01 / ABOUT</span><span class="label-rule"></span></div>
+      <div class="about-grid">
+        <div class="section-heading reveal"><p class="kicker">A LITTLE ABOUT ME</p><h2>Turning complex requirements into <span class="gradient-text">clear, usable interfaces.</span></h2></div>
+        <div class="about-text reveal">
+          <p class="large-copy">I’m a frontend developer with 7+ years of experience in eCommerce, focused on building fast, responsive storefronts and dependable user experiences.</p>
+          <p>My work spans Magento 2 and Hyvä storefronts, Shopify Plus experiences, React.js interfaces and integration-heavy commerce solutions. I enjoy translating Figma designs into accessible, reusable UI and improving the details that make a storefront feel fast and intuitive.</p>
+          <p>I care about maintainable code, thoughtful implementation and measurable outcomes — from improving Lighthouse performance to simplifying complex commerce journeys.</p>
+          <a class="text-link" href="#experience">Explore my experience <span>↗</span></a>
+        </div>
       </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🛒</div>
-      <h3>Magento 2</h3>
-      <div class="skill-tags">
-        <span class="tag">Hyvä Theme</span><span class="tag">Custom Themes</span>
-        <span class="tag">Layout XML</span><span class="tag">PHTML</span>
-        <span class="tag">Module Customization</span>
-        <span class="tag">Performance Optimization</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🏪</div>
-      <h3>Shopify</h3>
-      <div class="skill-tags">
-        <span class="tag">Liquid</span><span class="tag">Theme Customization</span>
-        <span class="tag">Sections</span><span class="tag">Storefront UI</span>
-        <span class="tag">SEO Optimization</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🔧</div>
-      <h3>Tools & Platforms</h3>
-      <div class="skill-tags">
-        <span class="tag">Git</span><span class="tag">Bitbucket</span>
-        <span class="tag">Jira</span><span class="tag">Figma</span>
-        <span class="tag">Adobe XD</span><span class="tag">Google Lighthouse</span>
-        <span class="tag">WordPress</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">💡</div>
-      <h3>Concepts</h3>
-      <div class="skill-tags">
-        <span class="tag">Core Web Vitals</span>
-        <span class="tag">Headless Commerce</span>
-        <span class="tag">Cross-Browser Compat</span>
-        <span class="tag">Agile</span><span class="tag">CI/CD Basics</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🚀</div>
-      <h3>Currently Learning</h3>
-      <div class="skill-tags">
-        <span class="tag learning">REST APIs</span>
-        <span class="tag learning">GraphQL</span>
-        <span class="tag learning">Full Stack Dev</span>
-        <span class="tag learning">Generative AI (Udemy)</span>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-label">Career journey</div>
-  <h2 class="section-title">Work <span>Experience</span></h2>
-  <div class="timeline">
+    <section class="section section-shell" id="expertise">
+      <div class="section-label reveal"><span>02 / EXPERTISE</span><span class="label-rule"></span></div>
+      <div class="section-heading split-heading reveal"><div><p class="kicker">WHAT I WORK WITH</p><h2>Tools for building <span class="gradient-text">better experiences.</span></h2></div><p class="heading-aside">A practical toolkit across commerce, frontend engineering, integrations and performance.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><div class="skill-icon">⌘</div><p class="card-index">01 — FRONTEND</p><h3>Frontend development</h3><p>Building responsive, accessible interfaces with reusable patterns and attention to detail.</p><div class="tag-list"><span>JavaScript ES6+</span><span>React.js</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span><span>Sass</span><span>Bootstrap</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">◈</div><p class="card-index">02 — COMMERCE</p><h3>Commerce platforms</h3><p>Developing and customizing storefront experiences across leading commerce platforms.</p><div class="tag-list"><span>Magento 2</span><span>Hyvä</span><span>Adobe Commerce B2B</span><span>Shopify Plus</span><span>Liquid</span><span>Online Store 2.0</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">⌁</div><p class="card-index">03 — INTEGRATION</p><h3>APIs & integrations</h3><p>Connecting commerce experiences with services, data and business systems.</p><div class="tag-list"><span>REST API</span><span>GraphQL</span><span>Node.js</span><span>Webhooks</span><span>ERP / OMS / PIM / CRM</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">↗</div><p class="card-index">04 — QUALITY</p><h3>Performance & quality</h3><p>Improving speed, usability, consistency and confidence through testing and optimization.</p><div class="tag-list"><span>Core Web Vitals</span><span>Lighthouse</span><span>Lazy Loading</span><span>Code Splitting</span><span>Playwright</span><span>WCAG</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">▧</div><p class="card-index">05 — DESIGN</p><h3>UI / UX collaboration</h3><p>Working from design intent to polished, practical and consistent interface components.</p><div class="tag-list"><span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>Design Systems</span><span>Component Libraries</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">⌘</div><p class="card-index">06 — WORKFLOW</p><h3>Tools & collaboration</h3><p>Working in iterative teams with practical tools for development, debugging and delivery.</p><div class="tag-list"><span>Git</span><span>GitHub</span><span>Postman</span><span>Jira</span><span>Agile / Scrum</span><span>GitHub Copilot</span><span>Claude</span></div></article>
+      </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-period">May 2024 — Present</div>
-      <div class="timeline-role">Senior Frontend Developer</div>
-      <div class="timeline-company">Digiteon Consulting Pvt. Ltd.</div>
-      <ul class="timeline-bullets">
-        <li>Developed scalable Magento 2 Hyvä Theme and Shopify storefronts for eCommerce clients</li>
-        <li>Improved Lighthouse scores from ~60 to 90+ through asset optimization and script management</li>
-        <li>Reduced page load times by 30% using lazy loading, caching, and code splitting</li>
-        <li>Built reusable Tailwind CSS component libraries for scalable architecture</li>
-        <li>Converted Figma and Adobe XD designs into pixel-perfect, mobile-responsive interfaces</li>
-      </ul>
-    </div>
+    <section class="section work-section" id="work">
+      <div class="section-shell">
+        <div class="section-label reveal"><span>03 / SELECTED WORK</span><span class="label-rule"></span></div>
+        <div class="section-heading split-heading reveal"><div><p class="kicker">PROJECTS & STOREFRONTS</p><h2>Commerce experiences, <span class="gradient-text">built for real people.</span></h2></div><p class="heading-aside">Selected live projects listed in my resume. My contribution details can be expanded with verified case-study information.</p></div>
+        <div class="project-grid">
+          <article class="project-card project-feature reveal">
+            <div class="project-visual visual-payne"><div class="visual-top"><span>01 / MAGENTO 2 + HYVÄ</span><span>LIVE STOREFRONT</span></div><div class="visual-center"><span class="visual-word">PAYNE</span><span class="visual-sub">SEE THE WORLD CLEARLY.</span><div class="visual-product"><div class="lens"></div><div class="lens lens-two"></div></div></div><div class="visual-bottom">ECOMMERCE EXPERIENCE <span>↗</span></div></div>
+            <div class="project-info"><div><h3>Payne Glasses</h3><p>Live eyewear storefront built on Magento 2, Hyvä and Tailwind CSS.</p></div><a class="circle-link" href="https://payneglasses.com" target="_blank" rel="noopener" aria-label="Visit Payne Glasses">↗</a></div>
+            <div class="project-tags"><span>Magento 2</span><span>Hyvä</span><span>Tailwind CSS</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual visual-bbq"><div class="visual-top"><span>02 / PWA STOREFRONT</span><span>LIVE</span></div><div class="bbq-art"><span>BBQ</span><b>DIRECT</b><i>FIRE UP<br>THE FLAVOR</i></div><div class="visual-bottom">OUTDOOR COOKING <span>↗</span></div></div>
+            <div class="project-info"><div><h3>BBQ Direct</h3><p>PWA storefront for an outdoor cooking and grills retailer.</p></div><a class="circle-link" href="https://bbqdirect.com" target="_blank" rel="noopener" aria-label="Visit BBQ Direct">↗</a></div>
+            <div class="project-tags"><span>PWA</span><span>eCommerce</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual visual-jovial"><div class="visual-top"><span>03 / MAGENTO 2</span><span>LIVE</span></div><div class="jovial-art"><span>jovial</span><i>FOODS</i><b>GOOD FOOD.<br>GOOD LIFE.</b><div class="jovial-orb"></div></div><div class="visual-bottom">ORGANIC FOOD STORE <span>↗</span></div></div>
+            <div class="project-info"><div><h3>Jovial Foods</h3><p>Magento 2 frontend for a live organic foods store.</p></div><a class="circle-link" href="https://jovialfoods.com" target="_blank" rel="noopener" aria-label="Visit Jovial Foods">↗</a></div>
+            <div class="project-tags"><span>Magento 2</span><span>Frontend</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual visual-perfect"><div class="visual-top"><span>04 / MAGENTO 2</span><span>PLATFORM UPDATED</span></div><div class="perfect-art"><span>PERFECT</span><b>IMAGE</b><i>SKINCARE THAT<br>FEELS LIKE YOU.</i><div class="bottle"></div></div><div class="visual-bottom">SKINCARE STORE <span>↗</span></div></div>
+            <div class="project-info"><div><h3>Perfect Image</h3><p>Magento 2 frontend for a skincare store, now on Shopify.</p></div><a class="circle-link" href="https://perfectimage.com" target="_blank" rel="noopener" aria-label="Visit Perfect Image">↗</a></div>
+            <div class="project-tags"><span>Magento 2</span><span>eCommerce</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual visual-ozonics"><div class="visual-top"><span>05 / MAGENTO 2</span><span>PLATFORM UPDATED</span></div><div class="ozonics-art"><span>OZONICS</span><b>HUNTING</b><i>INNOVATION IN THE FIELD</i><div class="ozone-ring"></div></div><div class="visual-bottom">HUNTING GEAR STORE <span>↗</span></div></div>
+            <div class="project-info"><div><h3>Ozonics Hunting</h3><p>Magento 2 frontend for a hunting-gear store, now on Shopify.</p></div><a class="circle-link" href="https://ozonicshunting.com" target="_blank" rel="noopener" aria-label="Visit Ozonics Hunting">↗</a></div>
+            <div class="project-tags"><span>Magento 2</span><span>eCommerce</span></div>
+          </article>
+        </div>
+        <p class="project-disclaimer">Project names and platform descriptions are based on my resume. Visit links open the current public websites; platform ownership or current technology may have changed.</p>
+      </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-period">June 2023 — May 2024</div>
-      <div class="timeline-role">UI Developer</div>
-      <div class="timeline-company">Arena Animation</div>
-      <ul class="timeline-bullets">
-        <li>Designed responsive UI for eCommerce and dashboard applications</li>
-        <li>Built reusable components using HTML5, CSS3, JavaScript, and Tailwind CSS</li>
-        <li>Delivered multiple projects including product pages and admin dashboards</li>
-      </ul>
-    </div>
+    <section class="section section-shell impact-section">
+      <div class="section-label reveal"><span>04 / IMPACT</span><span class="label-rule"></span></div>
+      <div class="impact-grid">
+        <div class="section-heading reveal"><p class="kicker">OUTCOMES OVER OUTPUT</p><h2>Make the experience <span class="gradient-text">faster. Make the work count.</span></h2><p class="heading-aside">A few outcomes documented in my professional summary and experience.</p></div>
+        <div class="impact-stats">
+          <div class="impact-stat reveal"><strong>~60 <span>→</span> 90+</strong><div><b>Lighthouse performance</b><p>Improved scores through optimization work.</p></div></div>
+          <div class="impact-stat reveal"><strong>~30<span>%</span></strong><div><b>Faster page loads</b><p>Reduced load time with performance improvements.</p></div></div>
+          <div class="impact-stat reveal"><strong>05</strong><div><b>Magento storefronts</b><p>Delivered live Magento storefronts.</p></div></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-period">November 2022 — May 2023</div>
-      <div class="timeline-role">Frontend Developer</div>
-      <div class="timeline-company">Serole Technologies</div>
-      <ul class="timeline-bullets">
-        <li>Customized Magento 2 frontend using PHTML, Layout XML, and CSS</li>
-        <li>Improved mobile responsiveness and UI consistency across browsers</li>
-        <li>Worked on product pages, checkout pages, and CMS pages</li>
-      </ul>
-    </div>
+    <section class="section experience-section" id="experience">
+      <div class="section-shell">
+        <div class="section-label reveal"><span>05 / EXPERIENCE</span><span class="label-rule"></span></div>
+        <div class="section-heading reveal"><p class="kicker">MY PROFESSIONAL JOURNEY</p><h2>Experience shaped by <span class="gradient-text">building and improving.</span></h2></div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><div class="timeline-date">JUL 2026 — AUG 2026</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-head"><h3>Developer — Adobe Commerce Integration</h3><span>Kensium Solutions</span></div><p>Built OmnifiCX integration flows syncing Adobe Commerce B2B Negotiable Quotes with Hub using REST API actions, field mappings, pagination and scheduled triggers. Worked with quote, customer, cart, address, pricing, tax and payment data, resolving API, JSON and date-conversion issues.</p><div class="project-tags"><span>Adobe Commerce</span><span>REST API</span><span>JSON</span><span>OmnifiCX</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">MAY 2024 — JUN 2026</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-head"><h3>Senior Front End Developer</h3><span>Digiteon Consulting Pvt. Ltd.</span></div><p>Delivered Magento 2 Hyvä storefronts and enterprise Shopify Plus experiences. Worked on product listing, filters, cart and checkout, custom checkout and account experiences, Shopify apps, headless commerce and business-system integrations.</p><ul><li>Improved Lighthouse scores from ~60 to 90+ and reduced page load time by ~30%.</li><li>Built reusable Tailwind CSS components and Playwright tests for key user flows.</li><li>Worked with Shopify Functions, Checkout UI Extensions, Liquid, React, Node.js, GraphQL and webhooks.</li></ul><div class="project-tags"><span>Magento 2</span><span>Hyvä</span><span>Shopify Plus</span><span>React.js</span><span>Tailwind CSS</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">JUN 2023 — MAY 2024</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-head"><h3>UI/UX Developer</h3><span>Arena Animation</span></div><p>Built responsive eCommerce and admin dashboard interfaces using HTML5, CSS3, JavaScript and Tailwind CSS. Created Figma prototypes and reusable component-based frontend patterns for client projects.</p><div class="project-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Tailwind CSS</span><span>Figma</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">NOV 2022 — MAY 2023</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-head"><h3>Front End Developer — Magento 2</h3><span>Serole Technologies</span></div><p>Customized Magento 2 product, checkout and CMS pages using PHTML, Layout XML, HTML5, CSS3 and JavaScript. Improved mobile responsiveness and cross-browser consistency.</p><div class="project-tags"><span>Magento 2</span><span>PHTML</span><span>Layout XML</span><span>JavaScript</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">FEB 2020 — OCT 2022</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-head"><h3>Front End Developer — Magento 2</h3><span>Exinent Info Solutions Pvt. Ltd.</span></div><p>Developed Magento 2 themes and frontend components using Layout XML, PHTML and CSS. Built responsive UIs, optimized images and code, and maintained live client websites.</p><div class="project-tags"><span>Magento 2</span><span>Tailwind CSS</span><span>Bootstrap</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">FEB 2019 — MAR 2020</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-head"><h3>Associate Front End Developer</h3><span>Kuncham Software Solutions</span></div><p>Developed interactive UI components and responsive layouts using HTML5, CSS3 and JavaScript.</p><div class="project-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div></div></article>
+        </div>
+      </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-period">June 2021 — October 2022</div>
-      <div class="timeline-role">Freelance Frontend Developer</div>
-      <div class="timeline-company">Self-Employed</div>
-      <ul class="timeline-bullets">
-        <li>Delivered Magento theme customization and frontend UI projects for multiple clients</li>
-        <li>Built custom landing pages and responsive eCommerce interfaces</li>
-      </ul>
-    </div>
+    <section class="section process-section section-shell">
+      <div class="section-label reveal"><span>06 / HOW I WORK</span><span class="label-rule"></span></div>
+      <div class="section-heading reveal"><p class="kicker">FROM BRIEF TO BETTER EXPERIENCE</p><h2>A considered process. <span class="gradient-text">A dependable result.</span></h2></div>
+      <div class="process-grid">
+        <div class="process-step reveal"><span>01</span><b>Understand</b><p>Clarify goals, users and requirements.</p></div>
+        <div class="process-step reveal"><span>02</span><b>Plan</b><p>Break down the work and approach.</p></div>
+        <div class="process-step reveal"><span>03</span><b>Build</b><p>Develop responsive, reusable UI.</p></div>
+        <div class="process-step reveal"><span>04</span><b>Validate</b><p>Test interactions and user flows.</p></div>
+        <div class="process-step reveal"><span>05</span><b>Optimize</b><p>Refine speed, accessibility and quality.</p></div>
+      </div>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-period">February 2020 — May 2021</div>
-      <div class="timeline-role">Frontend Developer</div>
-      <div class="timeline-company">Exinent Info Solutions Pvt. Ltd.</div>
-      <ul class="timeline-bullets">
-        <li>Developed Magento 2 themes using Layout XML, PHTML, and CSS</li>
-        <li>Improved frontend performance through image optimization and code minification</li>
-      </ul>
-    </div>
+    <section class="resume-band section-shell reveal">
+      <div><p class="kicker">WANT THE FULL PICTURE?</p><h2>Let's put the details <span class="gradient-text">on paper.</span></h2><p>Explore my professional background, technical skills and experience in my resume.</p></div>
+      <a class="button button-primary" href="Vamshi_Krishna_Chari_Frontend_Developer_Resume.pdf" download>Download my resume <span>↓</span></a>
+    </section>
 
-    <div class="timeline-item">
-      <div class="timeline-period">February 2019 — March 2020</div>
-      <div class="timeline-role">Associate Frontend Developer</div>
-      <div class="timeline-company">Kuncham Software Solutions</div>
-      <ul class="timeline-bullets">
-        <li>Built interactive UI components using HTML5, CSS3, and JavaScript</li>
-        <li>Created reusable layouts and real-time frontend projects</li>
-      </ul>
-    </div>
+    <section class="section contact-section section-shell" id="contact">
+      <div class="section-label reveal"><span>07 / CONTACT</span><span class="label-rule"></span></div>
+      <div class="contact-grid">
+        <div class="reveal"><p class="kicker">HAVE A ROLE OR PROJECT IN MIND?</p><h2>Let's build something <span class="gradient-text">meaningful.</span></h2><p class="contact-intro">I'm open to discussing frontend, eCommerce and UI engineering opportunities. If my experience aligns with your team, I'd be glad to connect.</p><a class="email-link" href="mailto:utnurivamshikrishna1998@gmail.com">utnurivamshikrishna1998@gmail.com <span>↗</span></a></div>
+        <div class="contact-card reveal"><span class="card-index">GET IN TOUCH</span><h3>Start a conversation.</h3><p>For opportunities and professional conversations, reach me through email or LinkedIn.</p><a class="contact-option" href="mailto:utnurivamshikrishna1998@gmail.com"><span class="option-icon">@</span><span><small>EMAIL</small><b>Send me an email</b></span><span class="option-arrow">↗</span></a><a class="contact-option" href="https://linkedin.com/in/vamshi-krishna100" target="_blank" rel="noopener"><span class="option-icon">in</span><span><small>LINKEDIN</small><b>Connect professionally</b></span><span class="option-arrow">↗</span></a><div class="contact-location"><span>⌖</span> Hyderabad, India <span class="location-divider"></span> Immediate joiner*</div><small class="availability-note">*Availability stated in the supplied resume; please update if this changes.</small></div>
+      </div>
+    </section>
+  </main>
 
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="section-label">Impact & results</div>
-  <h2 class="section-title">Key <span>Achievements</span></h2>
-  <div class="achieve-grid">
-    <div class="achieve-card">
-      <div class="achieve-number">90+</div>
-      <div class="achieve-desc">Google Lighthouse performance score achieved across multiple eCommerce storefronts (up from ~60)</div>
-    </div>
-    <div class="achieve-card">
-      <div class="achieve-number">40%</div>
-      <div class="achieve-desc">Reduction in page load times through lazy loading, image optimization, caching, and code splitting</div>
-    </div>
-    <div class="achieve-card">
-      <div class="achieve-number">LCP</div>
-      <div class="achieve-desc">Core Web Vitals improved (LCP, CLS, FID) contributing to better SEO rankings and user experience</div>
-    </div>
-    <div class="achieve-card">
-      <div class="achieve-number">5+</div>
-      <div class="achieve-desc">Years delivering pixel-perfect, responsive, cross-browser compatible eCommerce frontends</div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label">What I've built</div>
-  <h2 class="section-title">Project <span>Highlights</span></h2>
-  <div class="projects-grid">
-    <div class="project-card">
-      <div class="project-top">
-        <span class="project-emoji">⚡</span>
-        <h3>Magento 2 Hyvä Storefront Optimization</h3>
-        <p>Custom Hyvä themes for scalable eCommerce platforms. Achieved Lighthouse scores above 90 and reduced page load times by 30-40% through performance engineering.</p>
-      </div>
-      <div class="project-bottom">
-        <span class="tag">Magento 2</span><span class="tag">Hyvä Theme</span>
-        <span class="tag">Tailwind CSS</span><span class="tag">Core Web Vitals</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-top">
-        <span class="project-emoji">🏪</span>
-        <h3>Shopify Storefront Customization</h3>
-        <p>Customized Shopify themes using Liquid and responsive frontend components. Developed product pages, collection pages, and homepage sections with enhanced UX.</p>
-      </div>
-      <div class="project-bottom">
-        <span class="tag">Shopify</span><span class="tag">Liquid</span>
-        <span class="tag">JavaScript</span><span class="tag">SEO</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-top">
-        <span class="project-emoji">🎨</span>
-        <h3>Responsive eCommerce UI Development</h3>
-        <p>Converted Figma designs into fully responsive Magento and Shopify pages. Product pages, checkout flows, and CMS pages with mobile-first design standards.</p>
-      </div>
-      <div class="project-bottom">
-        <span class="tag">Figma</span><span class="tag">HTML5/CSS3</span>
-        <span class="tag">Tailwind CSS</span><span class="tag">Responsive</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <div class="section-label">Academic background</div>
-  <h2 class="section-title">Education</h2>
-  <div class="edu-list">
-    <div class="edu-card">
-      <div>
-        <div class="edu-degree">Bachelor of Science (Biotechnology, Zoology, Chemistry)</div>
-        <div class="edu-school">Masterji Degree & PG College, Hanmakonda</div>
-      </div>
-      <div class="edu-right">
-        <div class="edu-year">2016 – 2019</div>
-        <div class="edu-score">Score: 65%</div>
-      </div>
-    </div>
-    <div class="edu-card">
-      <div>
-        <div class="edu-degree">Intermediate (BZC)</div>
-        <div class="edu-school">Geethanjali Junior College, Hanmakonda</div>
-      </div>
-      <div class="edu-right">
-        <div class="edu-year">2014 – 2016</div>
-        <div class="edu-score">Score: 75%</div>
-      </div>
-    </div>
-    <div class="edu-card">
-      <div>
-        <div class="edu-degree">Secondary School Certificate (SSC)</div>
-        <div class="edu-school">Adharsha High School, Kataram</div>
-      </div>
-      <div class="edu-right">
-        <div class="edu-year">2013 – 2014</div>
-        <div class="edu-score">Score: 83%</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-box">
-    <h2>Let's Work Together</h2>
-    <p>Open to frontend roles, eCommerce projects, and exciting new opportunities.</p>
-    <div class="contact-info">
-      <div class="contact-row">
-        <span>✉</span>
-        <span>dhonivamshi7@gmail.com</span>
-      </div>
-      <div class="contact-row">
-        <span>📞</span>
-        <span>+91 94923 84592</span>
-      </div>
-      <div class="contact-row">
-        <span>📍</span>
-        <span>Hyderabad, India</span>
-      </div>
-    </div>
-    <a href="mailto:dhonivamshi7@gmail.com" class="btn btn-primary" style="width:100%;justify-content:center;">Send me an Email ↗</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>Designed & built for Vamshi Krishna Chari &nbsp;·&nbsp; Senior Frontend Developer &nbsp;·&nbsp; Hyderabad, India</p>
-</footer>
-
-<script>
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(el => {
-      if (el.isIntersecting) {
-        el.target.style.opacity = '1';
-        el.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.skill-card, .achieve-card, .project-card, .timeline-item, .edu-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(28px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    observer.observe(el);
-  });
-</script>
+  <footer class="footer section-shell"><a class="brand" href="#top"><span class="brand-mark">VK</span><span>VAMSHI<span class="brand-dot">.</span></span></a><span>Designed & built with care.</span><span>© <span id="year"></span> Vamshi Krishna Chari</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
 </body>
 </html>
